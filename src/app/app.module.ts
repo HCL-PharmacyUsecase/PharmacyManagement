@@ -20,7 +20,6 @@ import { AuthInterceptor } from './core/auth/auth.interceptor';
 
 @NgModule({
   declarations: [
-    
   ],
   imports: [
     BrowserModule,

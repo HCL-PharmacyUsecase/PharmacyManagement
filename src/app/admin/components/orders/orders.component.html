@@ -1,0 +1,95 @@
+<div class="orders-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Orders</h1>
+      <p class="page-subtitle">View and manage customer orders</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Search by order #, customer name..."
+             [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" />
+      <button mat-icon-button *ngIf="searchQuery" (click)="searchQuery = ''; onSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select placeholder="Status" [(ngModel)]="selectedStatus" (selectionChange)="onSearch()">
+          <mat-option value="">All Statuses</mat-option>
+          <mat-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-stroked-button (click)="clearFilters()" class="clear-btn">
+        <mat-icon>filter_list_off</mat-icon> Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <app-data-table
+      [columns]="columns"
+      [data]="orders"
+      [totalCount]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [loading]="loading"
+      [actionsTemplate]="actionsTpl"
+      noDataMessage="No orders found."
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
+      (rowClick)="viewOrder($event)">
+    </app-data-table>
+  </div>
+
+  <!-- Templates -->
+  <ng-template #actionsTpl let-row let-col="col">
+    <ng-container *ngIf="col === 'orderNumber'">
+      <span class="order-num">{{ row.orderNumber }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'customerName'">
+      <div class="customer-cell">
+        <span class="cust-name">{{ row.customerName }}</span>
+        <span class="cust-email">{{ row.customerEmail }}</span>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'items'">
+      <span class="item-count">{{ row.items?.length || 0 }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'totalAmount'">
+      <span class="order-total">{{ formatCurrency(row.totalAmount) }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'status'">
+      <mat-form-field appearance="outline" class="status-select-field" (click)="$event.stopPropagation()">
+        <mat-select [value]="row.status"
+                    (selectionChange)="updateStatus(row, $event.value)"
+                    [class.status-pending]="row.status === 'Pending'"
+                    [class.status-active]="row.status !== 'Pending' && row.status !== 'Cancelled' && row.status !== 'Returned'">
+          <mat-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'createdAt'">
+      <span class="order-date">{{ row.createdAt | date:'dd MMM yyyy' }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'actions'">
+      <div class="action-btns" (click)="$event.stopPropagation()">
+        <button mat-icon-button matTooltip="View Details" color="primary" (click)="viewOrder(row)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+    </ng-container>
+  </ng-template>
+</div>

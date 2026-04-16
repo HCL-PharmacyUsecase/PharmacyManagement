@@ -1,0 +1,149 @@
+<div class="dashboard-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Overview of your pharmacy operations</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="loadDashboard()">
+      <mat-icon>refresh</mat-icon> Refresh
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div class="error-banner" *ngIf="error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <ng-container *ngIf="!loading && stats">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card stat-card--revenue">
+        <div class="stat-icon-wrap">
+          <mat-icon>account_balance_wallet</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Revenue</span>
+          <span class="stat-value">{{ formatCurrency(stats.totalRevenue) }}</span>
+          <span class="stat-sub">This month: {{ formatCurrency(stats.monthlyRevenue) }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--orders">
+        <div class="stat-icon-wrap">
+          <mat-icon>shopping_cart</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Orders</span>
+          <span class="stat-value">{{ stats.totalOrders }}</span>
+          <span class="stat-sub">{{ stats.pendingOrders }} pending</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--medicines">
+        <div class="stat-icon-wrap">
+          <mat-icon>medication</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Medicines</span>
+          <span class="stat-value">{{ stats.activeMedicines }}</span>
+          <span class="stat-sub">{{ stats.lowStockMedicines }} low stock</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--prescriptions">
+        <div class="stat-icon-wrap">
+          <mat-icon>description</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Pending Prescriptions</span>
+          <span class="stat-value">{{ stats.pendingPrescriptions }}</span>
+          <span class="stat-sub">Awaiting review</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Chart + Top Selling -->
+    <div class="charts-row">
+      <!-- Revenue Chart -->
+      <div class="chart-card">
+        <h3 class="card-title">Revenue Trend</h3>
+        <div class="bar-chart">
+          <div class="bar-chart-area">
+            <div *ngFor="let item of revenueData" class="bar-col">
+              <div class="bar-wrapper">
+                <div class="bar"
+                     [style.height.%]="revenueData.length ? (item.revenue / (maxRevenue || 1)) * 100 : 0"
+                     matTooltip="{{ item.month }}: {{ formatCurrency(item.revenue) }}">
+                </div>
+              </div>
+              <span class="bar-label">{{ item.month | slice:0:3 }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-empty" *ngIf="!revenueData.length">
+          <mat-icon>show_chart</mat-icon>
+          <span>No revenue data available</span>
+        </div>
+      </div>
+
+      <!-- Top Selling -->
+      <div class="top-selling-card">
+        <h3 class="card-title">Top Selling Medicines</h3>
+        <div class="top-list">
+          <div *ngFor="let item of topSelling; let i = index" class="top-item">
+            <span class="top-rank">{{ i + 1 }}</span>
+            <img [src]="item.imageUrl" [alt]="item.medicineName" class="top-img"
+                 onerror="this.src='assets/images/placeholder.png'" />
+            <div class="top-info">
+              <span class="top-name">{{ item.medicineName }}</span>
+              <span class="top-cat">{{ item.categoryName }}</span>
+            </div>
+            <div class="top-stats">
+              <span class="top-sold">{{ item.totalSold }} sold</span>
+              <span class="top-rev">{{ formatCurrency(item.revenue) }}</span>
+            </div>
+          </div>
+          <div class="chart-empty" *ngIf="!topSelling.length">
+            <span>No sales data yet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="recent-orders-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Recent Orders</h3>
+        <a routerLink="/admin/orders" class="view-all-link">View All</a>
+      </div>
+      <div class="orders-grid">
+        <div *ngFor="let order of recentOrders" class="order-mini-card">
+          <div class="order-mini-top">
+            <span class="order-number">{{ order.orderNumber }}</span>
+            <span class="order-status-chip"
+                  [style.background-color]="getStatusColor(order.status) + '18'"
+                  [style.color]="getStatusColor(order.status)">
+              {{ order.status }}
+            </span>
+          </div>
+          <div class="order-mini-body">
+            <span class="order-customer">{{ order.customerName }}</span>
+            <span class="order-amount">{{ formatCurrency(order.totalAmount) }}</span>
+          </div>
+          <span class="order-date">{{ order.createdAt | date:'mediumDate' }}</span>
+        </div>
+        <div class="chart-empty" *ngIf="!recentOrders.length" style="grid-column: 1 / -1;">
+          <span>No recent orders</span>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

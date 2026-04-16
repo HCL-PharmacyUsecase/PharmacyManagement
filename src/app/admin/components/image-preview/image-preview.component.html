@@ -1,0 +1,23 @@
+<div class="image-preview-dialog">
+  <!-- Header -->
+  <div class="preview-header">
+    <h3 *ngIf="data.title">{{ data.title }}</h3>
+    <button mat-icon-button (click)="close()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Image -->
+  <div class="preview-body">
+    <img
+      [src]="data.imageUrl"
+      [alt]="data.title || 'Preview'"
+      (error)="onImageError($event)"
+    />
+  </div>
+
+  <!-- Footer -->
+  <div class="preview-footer">
+    <button mat-stroked-button color="primary" (click)="close()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="status-toggle" [class.disabled]="disabled">
+  <label class="toggle-label" *ngIf="label">{{ label }}</label>
+  <button
+    class="toggle-track"
+    [class.active]="active"
+    [disabled]="disabled"
+    (click)="onToggle()"
+    [matTooltip]="active ? 'Active - Click to deactivate' : 'Inactive - Click to activate'">
+    <span class="toggle-thumb"></span>
+  </button>
+  <span class="status-text" [class.active]="active">
+    {{ active ? 'Active' : 'Inactive' }}
+  </span>
+</div>

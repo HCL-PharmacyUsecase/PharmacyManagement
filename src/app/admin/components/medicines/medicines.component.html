@@ -1,0 +1,133 @@
+<div class="medicines-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Medicines</h1>
+      <p class="page-subtitle">Manage your pharmacy inventory</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="openAddDialog()" class="add-btn">
+      <mat-icon>add</mat-icon> Add Medicine
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        placeholder="Search medicines..."
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+      />
+      <button mat-icon-button *ngIf="searchQuery" (click)="searchQuery = ''; onSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="filter-selects">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select placeholder="Category" [(ngModel)]="selectedCategoryId" (selectionChange)="onSearch()">
+          <mat-option [value]="null">All Categories</mat-option>
+          <mat-option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select placeholder="Prescription" [(ngModel)]="prescriptionFilter" (selectionChange)="onSearch()">
+          <mat-option value="">All</mat-option>
+          <mat-option value="yes">Required</mat-option>
+          <mat-option value="no">Not Required</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select placeholder="Status" [(ngModel)]="activeFilter" (selectionChange)="onSearch()">
+          <mat-option value="">All</mat-option>
+          <mat-option value="yes">Active</mat-option>
+          <mat-option value="no">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-stroked-button (click)="clearFilters()" class="clear-btn">
+        <mat-icon>filter_list_off</mat-icon> Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <app-data-table
+      [columns]="columns"
+      [data]="medicines"
+      [totalCount]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [loading]="loading"
+      [actionsTemplate]="actionsTpl"
+      noDataMessage="No medicines found. Add your first medicine."
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)">
+    </app-data-table>
+  </div>
+
+  <!-- Action Templates -->
+  <ng-template #actionsTpl let-row let-col="col">
+    <!-- Image cell -->
+    <ng-container *ngIf="col === 'imageUrl'">
+      <img [src]="row.imageUrl || 'assets/images/placeholder.png'"
+           [alt]="row.name"
+           class="medicine-thumb"
+           (click)="previewImage(row.imageUrl, row.name); $event.stopPropagation()"
+           onerror="this.src='assets/images/placeholder.png'" />
+    </ng-container>
+
+    <!-- Name cell with Rx badge -->
+    <ng-container *ngIf="col === 'name'">
+      <div class="name-cell">
+        <span class="med-name">{{ row.name }}</span>
+        <span class="generic-name">{{ row.genericName }}</span>
+        <span class="rx-badge" *ngIf="row.requiresPrescription" matTooltip="Requires Prescription">Rx</span>
+      </div>
+    </ng-container>
+
+    <!-- Price cell -->
+    <ng-container *ngIf="col === 'price'">
+      <div class="price-cell">
+        <span class="price">{{ formatPrice(row.price) }}</span>
+        <span class="discount-price" *ngIf="row.discountPrice">
+          {{ formatPrice(row.discountPrice) }}
+        </span>
+      </div>
+    </ng-container>
+
+    <!-- Stock cell -->
+    <ng-container *ngIf="col === 'stockQuantity'">
+      <span class="stock-badge" [class]="getStockClass(row.stockQuantity)">
+        {{ row.stockQuantity }}
+      </span>
+    </ng-container>
+
+    <!-- Toggle cell -->
+    <ng-container *ngIf="col === 'toggle'">
+      <app-status-toggle
+        [active]="row.isActive"
+        
+        (click)="$event.stopPropagation()"
+(toggled)="toggleStatus(row)">
+      </app-status-toggle>
+    </ng-container>
+
+    <!-- Actions cell -->
+    <ng-container *ngIf="col === 'actions'">
+      <div class="action-btns" (click)="$event.stopPropagation()">
+        <button mat-icon-button matTooltip="Edit" color="primary" (click)="openEditDialog(row)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Delete" color="warn" (click)="deleteMedicine(row)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </ng-container>
+  </ng-template>
+</div>
