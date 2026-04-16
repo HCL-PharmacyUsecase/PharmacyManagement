@@ -1,0 +1,40 @@
+<div class="category-form-dialog">
+  <div class="form-header">
+    <h2>{{ isEdit ? 'Edit Category' : 'Add New Category' }}</h2>
+    <button mat-icon-button (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category Name *</mat-label>
+      <input matInput formControlName="name" placeholder="e.g., Pain Relief" />
+      <mat-error *ngIf="nameCtrl?.hasError('required')">Name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description *</mat-label>
+      <textarea matInput formControlName="description" rows="3"
+                placeholder="Describe this category"></textarea>
+      <mat-error *ngIf="descCtrl?.hasError('required')">Description is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Image URL *</mat-label>
+      <input matInput formControlName="imageUrl" placeholder="https://example.com/image.jpg" />
+      <mat-error *ngIf="imageCtrl?.hasError('required')">Image URL is required</mat-error>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="isActive" color="primary">
+      Active (visible to customers)
+    </mat-checkbox>
+
+    <div class="form-actions">
+      <button mat-stroked-button (click)="cancel()" type="button">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}
+      </button>
+    </div>
+  </form>
+</div>

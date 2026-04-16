@@ -1,0 +1,56 @@
+<div class="admin-layout">
+  <!-- Mobile header bar -->
+  <div class="mobile-header">
+    <button mat-icon-button (click)="toggleMobile()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="mobile-title">PharmaAdmin</span>
+  </div>
+
+  <!-- Mobile backdrop -->
+  <div class="sidebar-backdrop" *ngIf="mobileOpen" (click)="closeMobile()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="isCollapsed" [class.mobile-open]="mobileOpen">
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <mat-icon>local_pharmacy</mat-icon>
+      </div>
+      <span class="brand-text" *ngIf="!isCollapsed">PharmaAdmin</span>
+      <button mat-icon-button class="collapse-btn" (click)="toggleSidebar()">
+        <mat-icon>{{ isCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a *ngFor="let link of links"
+         class="nav-link"
+         [class.active]="isActive(link.route)"
+         [routerLink]="link.route"
+         routerLinkActive="active"
+         [matTooltip]="isCollapsed ? link.label : ''"
+         matTooltipPosition="right">
+        <mat-icon class="nav-icon">{{ link.icon }}</mat-icon>
+        <span class="nav-label" *ngIf="!isCollapsed">{{ link.label }}</span>
+        <span class="nav-badge" *ngIf="link.badge && link.badge > 0 && !isCollapsed">
+          {{ link.badge }}
+        </span>
+      </a>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <a class="nav-link logout-link" (click)="logout()">
+        <mat-icon class="nav-icon">logout</mat-icon>
+        <span class="nav-label" *ngIf="!isCollapsed">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content" [class.sidebar-collapsed]="isCollapsed">
+    <router-outlet></router-outlet>
+  </main>
+</div>

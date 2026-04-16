@@ -1,0 +1,239 @@
+.order-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 20px;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 80px 0;
+  color: #64748b;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* Header */
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.order-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.order-date {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-chip {
+  display: inline-flex;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+
+  &.status-pending { background: #fef3c7; color: #d97706; }
+  &.status-confirmed { background: #dbeafe; color: #2563eb; }
+  &.status-processing { background: #ede9fe; color: #7c3aed; }
+  &.status-shipped { background: #ccfbf1; color: #0d9488; }
+  &.status-delivered { background: #d1fae5; color: #059669; }
+  &.status-cancelled { background: #fee2e2; color: #dc2626; }
+  &.status-returned { background: #ffedd5; color: #ea580c; }
+}
+
+.status-change {
+  width: 180px;
+  .mat-mdc-form-field-subscript-wrapper { display: none; }
+}
+
+/* Grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.detail-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+
+  mat-icon {
+    font-size: 20px;
+    color: #0d9488;
+  }
+}
+
+.info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* Items */
+.items-card { grid-column: 1 / -1; }
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.item-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.item-price {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.item-total {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Summary */
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #64748b;
+
+  span:last-child {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .discount {
+    color: #10b981;
+  }
+}
+
+.summary-row.total-row {
+  padding-top: 12px;
+  border-top: 2px solid #e2e8f0;
+  margin-top: 4px;
+
+  span {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-header { flex-direction: column; }
+  .header-status { flex-direction: column; width: 100%; }
+  .status-change { width: 100%; }
+}

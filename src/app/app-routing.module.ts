@@ -1,10 +1,24 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes, RouterModule } from '@angular/router';
 
-const routes: Routes = [];
+const routes: Routes = [
+  // Public routes
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  // { path: 'login', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
+  // { path: 'home', loadChildren: () => import('./home/home.module').then(m => m.HomeModule) },
+
+  // Admin routes — lazy loaded
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule),
+  },
+
+  // Wildcard
+  { path: '**', redirectTo: 'home' },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

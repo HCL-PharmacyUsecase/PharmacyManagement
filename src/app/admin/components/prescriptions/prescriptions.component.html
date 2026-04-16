@@ -1,0 +1,126 @@
+<div class="prescriptions-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Prescriptions</h1>
+      <p class="page-subtitle">Validate and manage uploaded prescriptions</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <div class="filter-row">
+      <div class="search-box">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input type="text" placeholder="Search by patient, customer, doctor..."
+               [(ngModel)]="searchQuery" (keyup.enter)="onFilter()" />
+      </div>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select placeholder="Status" [(ngModel)]="selectedStatus" (selectionChange)="onFilter()">
+          <mat-option value="">All Statuses</mat-option>
+          <mat-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-stroked-button (click)="clearFilters()" class="clear-btn">
+        <mat-icon>filter_list_off</mat-icon> Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <app-data-table
+      [columns]="columns"
+      [data]="prescriptions"
+      [totalCount]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [loading]="loading"
+      [actionsTemplate]="actionsTpl"
+      noDataMessage="No prescriptions found."
+      (pageChange)="onPageChange($event)">
+    </app-data-table>
+  </div>
+
+  <!-- Rejection Modal Overlay -->
+  <div class="reject-overlay" *ngIf="rejectingId" (click)="cancelReject()">
+    <div class="reject-modal" (click)="$event.stopPropagation()">
+      <h3>Reject Prescription</h3>
+      <p class="reject-desc">Please provide a reason for rejecting this prescription. The customer will be notified.</p>
+      <textarea [(ngModel)]="rejectionReason"
+                placeholder="Enter rejection reason..."
+                rows="4"
+                class="reject-textarea"></textarea>
+      <div class="reject-actions">
+        <button mat-stroked-button (click)="cancelReject()">Cancel</button>
+        <button mat-raised-button color="warn" (click)="confirmReject()">Reject Prescription</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <ng-template #actionsTpl let-row let-col="col">
+        <ng-container *ngIf="col === 'imageUrl'">
+      <div class="rx-thumb-wrap" (click)="previewImage(row); $event.stopPropagation()">
+        <img [src]="row.imageUrl || 'assets/images/placeholder.png'"
+             [alt]="row.patientName"
+             class="rx-thumb"
+             onerror="this.src='assets/images/placeholder.png'" />
+        <mat-icon class="zoom-icon">zoom_in</mat-icon>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'patientName'">
+      <span class="patient-name">{{ row.patientName }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'customerName'">
+      <div class="customer-cell">
+        <span class="cust-name">{{ row.customerName }}</span>
+        <span class="cust-email">{{ row.customerEmail }}</span>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'doctorName'">
+      <span class="doctor-name">{{ row.doctorName || '—' }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'orderNumber'">
+      <span class="order-num" *ngIf="row.orderNumber">{{ row.orderNumber }}</span>
+      <span class="no-order" *ngIf="!row.orderNumber">No Order</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'status'">
+      <span class="status-chip" [class]="getStatusChipClass(row.status)">
+        {{ row.status }}
+      </span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'createdAt'">
+      <span class="sub-date">{{ row.createdAt | date:'dd MMM yyyy' }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="col === 'actions'">
+      <div class="action-btns" (click)="$event.stopPropagation()">
+        <!-- View -->
+        <button mat-icon-button matTooltip="View Prescription" color="primary"
+                (click)="previewImage(row)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <!-- Approve -->
+        <button mat-icon-button matTooltip="Approve" color="primary"
+                (click)="approve(row)"
+                [disabled]="row.status !== 'Pending'">
+          <mat-icon>check_circle</mat-icon>
+        </button>
+        <!-- Reject -->
+        <button mat-icon-button matTooltip="Reject" color="warn"
+                (click)="openRejectDialog(row)"
+                [disabled]="row.status !== 'Pending'">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+    </ng-container>
+  </ng-template>
+</div>
