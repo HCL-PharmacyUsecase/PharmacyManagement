@@ -1,0 +1,13 @@
+<div class="container">
+  <h2>Order History</h2>
+  <div class="order-list">
+    <div *ngFor="let order of orders" class="order-card">
+      <div class="header">
+        <span>Order #{{ order.id }}</span>
+        <span class="status {{ order.status.toLowerCase() }}">{{ order.status }}</span>
+      </div>
+      <p>{{ order.date | date:'short' }}</p>
+      <p>Total: ${{ order.totalAmount }}</p>
+    </div>
+  </div>
+</div>

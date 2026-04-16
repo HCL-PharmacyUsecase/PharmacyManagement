@@ -1,0 +1,10 @@
+<div class="search-container">
+  <input 
+    type="text" 
+    [(ngModel)]="searchTerm" 
+    (input)="onSearch()" 
+    placeholder="Search for medicines..." 
+    class="search-input"
+  />
+  <span class="search-icon">&#128269;</span>
+</div>

@@ -1,0 +1,15 @@
+<div class="container">
+  <div class="header">
+    <h1>Browse Medicines</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+
+  <div class="grid">
+    <app-medicine-card 
+      *ngFor="let med of medicines" 
+      [medicine]="med"
+      (addToCart)="cartService.addToCart(med)">
+    </app-medicine-card>
+  </div>
+</div>

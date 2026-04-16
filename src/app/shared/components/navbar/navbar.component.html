@@ -1,0 +1,20 @@
+<nav>
+  <div class="logo">PharmaCare</div>
+  <ul class="nav-links">
+    <li><a routerLink="/home">Home</a></li>
+    <li *ngIf="authService.currentUser$ | async as user">
+      <a routerLink="/profile/orders">My Orders</a>
+    </li>
+    <li *ngIf="!(authService.currentUser$ | async)">
+      <a routerLink="/login">Login</a>
+    </li>
+    <li *ngIf="authService.currentUser$ | async">
+      <a (click)="logout()" style="cursor: pointer">Logout</a>
+    </li>
+    <li>
+      <a routerLink="/cart">
+        Cart <span class="badge">{{ cartCount }}</span>
+      </a>
+    </li>
+  </ul>
+</nav>

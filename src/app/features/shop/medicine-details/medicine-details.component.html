@@ -1,0 +1,36 @@
+<div class="container" *ngIf="!isLoading; else loading">
+  <button class="back-btn" routerLink="/home">&larr; Back to Shop</button>
+  
+  <div class="product-wrapper">
+    <div class="product-image">
+      <!-- Placeholder logic if image is missing or uses local assets -->
+      <img [src]="medicine?.imageUrl || 'https://via.placeholder.com/400'" [alt]="medicine?.name" />
+    </div>
+
+    <div class="product-info">
+      <span class="badge" *ngIf="medicine?.requiresPrescription">Prescription Required</span>
+      <h1>{{ medicine?.name }}</h1>
+      <p class="category">Category: {{ medicine?.category }}</p>
+      
+      <div class="price-tag">${{ medicine?.price }}</div>
+      
+      <p class="description">{{ medicine?.description }}</p>
+
+      <div class="actions">
+        <div class="qty-control">
+          <button (click)="decrementQuantity()">-</button>
+          <span>{{ quantity }}</span>
+          <button (click)="incrementQuantity()">+</button>
+        </div>
+        
+        <button class="btn-add-cart" (click)="addToCart()">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="container center-loading">Loading medicine details...</div>
+</ng-template>

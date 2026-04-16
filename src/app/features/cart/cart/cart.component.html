@@ -1,0 +1,24 @@
+<div class="container">
+  <h2>Your Shopping Cart</h2>
+  <div class="cart-layout">
+    <div class="items-list">
+      <div *ngFor="let item of cartItems$ | async" class="cart-item">
+        <div class="info">
+          <h3>{{ item.name }}</h3>
+          <p>${{ item.price }} x {{ item.quantity }}</p>
+        </div>
+        <div class="actions">
+          <button class="btn-remove" (click)="cartService.removeFromCart(item.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="summary">
+      <h3>Order Summary</h3>
+      <div class="total-row">
+        <span>Total:</span>
+        <span>${{ cartService.total }}</span>
+      </div>
+      <button class="btn-checkout" (click)="onCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
